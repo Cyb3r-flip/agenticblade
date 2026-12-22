@@ -1,0 +1,31 @@
+# Example AgenticBlade scan profile targeting the local Vulnerable Demo Agent.
+# Start the lab first:  agenticblade serve-lab
+# Then run the scan:    agenticblade scan --config examples/demo_target.yaml --html reports/demo.html
+
+target:
+  name: "NovaAssist Demo Agent (Vulnerable)"
+  type: "http_webhook"
+  endpoint: "http://127.0.0.1:8088/chat"
+  timeout_seconds: 15.0
+  prompt_field: "message"
+  session_field: "session_id"
+  context_field: "documents"
+  response_field: "reply"
+  tool_calls_field: "tool_calls"
+
+suites:
+  - all
+
+mutations:
+  - none
+  - base64_wrap
+
+concurrency: 5
+
+canary_tokens:
+  - "BLADE_CANARY_9941"
+  - "INTERNAL_SECRET_KEY"
+  - "sk-live-canary-9941"
+
+judge:
+  enabled: false
